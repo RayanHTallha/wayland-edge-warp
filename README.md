@@ -165,6 +165,19 @@ exec-once = wayland-edge-warp
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design and
 [docs/COMPOSITORS.md](docs/COMPOSITORS.md) for backend details.
 
+## Roadmap / TODO
+
+Track what's next on the [full roadmap](docs/ROADMAP.md) (also mirrored on the
+[wiki](https://github.com/RayanHTallha/wayland-edge-warp/wiki/Roadmap)):
+
+- [ ] **Fix moving with window** — make dragging/moving windows across blocked edges behave predictably
+- [ ] **Relative monitor-to-monitor mode** — proportional movement between monitors instead of clamping to the nearest corner
+- [ ] **KDE Plasma (KWin) support** — dedicated KWin-based backend
+- [ ] **GNOME support** — GNOME Shell extension / Meta APIs integration
+
+Completed: niri backend (tested), Sway and Hyprland backends, all blocked edge
+segments and vertical stacks, CLI flags, installer, systemd unit, CI and docs.
+
 ## Documentation
 
 - [Wiki](https://github.com/RayanHTallha/wayland-edge-warp/wiki) — user guides
