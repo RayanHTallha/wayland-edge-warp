@@ -80,6 +80,19 @@ Run `install.sh --help` (or read the script first) for all options, including
 `--dir <path>` and `--uninstall`. You need `curl` or `wget`, `tar`, and
 `sha256sum` (or `shasum`).
 
+If `wayland-edge-warp: command not found` after installing, add `~/.local/bin`
+to your `PATH` and restart your shell:
+
+```sh
+# fish
+fish_add_path ~/.local/bin
+
+# bash / zsh: add this line to your shell rc file
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Verify with `command -v wayland-edge-warp`.
+
 ### Build from source
 
 Requires Rust 1.75 or newer and a C linker:
@@ -102,12 +115,15 @@ step-by-step installation, autostart and troubleshooting guides.
 
 ## Usage
 
-Make sure `~/.local/bin` is on your `PATH`, then run the daemon inside your
-Wayland session:
+Make sure `~/.local/bin` is on your `PATH` (see above), then run the daemon
+inside your Wayland session:
 
 ```sh
 wayland-edge-warp
 ```
+
+If you prefer not to change `PATH`, use the full path
+`~/.local/bin/wayland-edge-warp` in commands and autostart entries.
 
 ```text
 OPTIONS:

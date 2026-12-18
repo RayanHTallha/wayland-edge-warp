@@ -92,19 +92,32 @@ the service. See [Autostart](Autostart) for enabling it.
 
 ## Make sure `~/.local/bin` is on `PATH`
 
-Most shells include it; if `wayland-edge-warp: command not found` after
+The installer warns if `~/.local/bin` is not on your `PATH` and prints the
+command for your shell. If `wayland-edge-warp: command not found` appears after
 installing:
 
-```sh
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.profile
+**fish:**
+
+```fish
+fish_add_path ~/.local/bin
 ```
 
-Log out and back in (or source the file) and confirm:
+**bash / zsh:** add this line to `~/.profile` or `~/.zshrc`:
+
+```sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Open a new terminal (or restart your shell) and confirm:
 
 ```sh
 command -v wayland-edge-warp
 wayland-edge-warp --version
 ```
+
+If you prefer not to change `PATH`, call the full path
+(`~/.local/bin/wayland-edge-warp`) in commands and in your compositor's
+autostart entry.
 
 ## Uninstall
 

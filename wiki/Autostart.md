@@ -3,12 +3,39 @@
 `wayland-edge-warp` must run inside your graphical Wayland session with access
 to `WAYLAND_DISPLAY`. Choose the method that matches your compositor.
 
+## Before you start: make sure the command is found
+
+Compositor autostart entries that call `wayland-edge-warp` by name need
+`~/.local/bin` on the `PATH` that your compositor sees at login. Check in a
+terminal inside your session:
+
+```sh
+command -v wayland-edge-warp
+```
+
+If it prints nothing, add `~/.local/bin` to your shell:
+
+- **fish:** `fish_add_path ~/.local/bin`
+- **bash / zsh:** add `export PATH="$HOME/.local/bin:$PATH"` to your shell rc
+  file (`~/.bashrc`/`~/.profile` or `~/.zshrc`) and open a new terminal.
+
+Alternatively, skip changing `PATH` and use the full path in the autostart
+entries below: `/home/<you>/.local/bin/wayland-edge-warp` (or
+`$HOME/.local/bin/wayland-edge-warp` in shell-based configs). The systemd user
+service installed by `install.sh --with-service` already uses the full path.
+
 ## niri
 
 Edit `~/.config/niri/config.kdl` and add:
 
 ```kdl
 spawn-at-startup "wayland-edge-warp"
+```
+
+If `wayland-edge-warp` is not on niri's `PATH`, use the absolute path instead:
+
+```kdl
+spawn-at-startup "/home/<you>/.local/bin/wayland-edge-warp"
 ```
 
 With extra options:
@@ -27,6 +54,12 @@ Edit `~/.config/sway/config` and add:
 exec wayland-edge-warp
 ```
 
+If it is not on `PATH`, use the full path:
+
+```
+exec $HOME/.local/bin/wayland-edge-warp
+```
+
 Then reload Sway (`swaymsg reload`).
 
 ## Hyprland
@@ -35,6 +68,12 @@ Edit `~/.config/hypr/hyprland.conf` and add:
 
 ```
 exec-once = wayland-edge-warp
+```
+
+If it is not on `PATH`, use the full path:
+
+```
+exec-once = $HOME/.local/bin/wayland-edge-warp
 ```
 
 Restart Hyprland or reload the config.
