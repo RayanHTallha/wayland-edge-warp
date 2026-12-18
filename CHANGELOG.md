@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Installer now prints shell-specific `PATH` instructions when `~/.local/bin`
+  is not on `PATH`.
+- README and wiki installation/autostart/troubleshooting guides explain adding
+  `~/.local/bin` to `PATH` (fish, bash, zsh) and using the full binary path in
+  autostart configs as an alternative.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added

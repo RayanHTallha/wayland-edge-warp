@@ -136,7 +136,25 @@ install_binary() {
 warn_path() {
   case ":${PATH}:" in
     *":${INSTALL_DIR}:"*) ;;
-    *) warn "${INSTALL_DIR} is not on your PATH; add it to use the commands directly" ;;
+    *)
+      warn "${INSTALL_DIR} is not on your PATH."
+      case "${SHELL:-}" in
+        */fish)
+          printf '    fish: fish_add_path %s\n' "$INSTALL_DIR" >&2
+          ;;
+        */zsh)
+          printf "    zsh:  add 'export PATH=\"%s:\$PATH\"' to ~/.zshrc\n" "$INSTALL_DIR" >&2
+          ;;
+        */bash)
+          printf "    bash: add 'export PATH=\"%s:\$PATH\"' to ~/.profile or ~/.bashrc\n" "$INSTALL_DIR" >&2
+          ;;
+        *)
+          printf '    Add %s to your PATH in your shell configuration.\n' "$INSTALL_DIR" >&2
+          ;;
+      esac
+      printf '    Or use the full path in autostart configs: %s/wayland-edge-warp\n' "$INSTALL_DIR" >&2
+      printf '    Restart your shell after updating PATH. Guide: https://github.com/%s/wiki/Troubleshooting\n' "$REPO" >&2
+      ;;
   esac
 }
 

@@ -100,8 +100,13 @@ rearranging outputs or changing resolution/scale.
   partial download/temp files and rerun. Do not bypass the checksum check.
 - **No prebuilt binary for my architecture**: only x86_64 and aarch64 Linux are
   published. Use `--from-source` if you have a Rust toolchain.
-- **`command not found` after install**: add `~/.local/bin` to `PATH`, see
-  [Installation](Installation).
+- **`command not found` after install**: add `~/.local/bin` to `PATH`:
+  `fish_add_path ~/.local/bin` (fish) or add
+  `export PATH="$HOME/.local/bin:$PATH"` to your bash/zsh rc file, then open a
+  new terminal. Check with `command -v wayland-edge-warp`. For autostart,
+  either fix `PATH` or use the full path
+  `/home/<you>/.local/bin/wayland-edge-warp`. See [Installation](Installation)
+  and [Autostart](Autostart).
 - **`--from-source` fails**: ensure `git`, `cargo`/`rustc` (1.75+) and a C
   linker are installed.
 - **Permission denied**: use the default per-user install, or `--system` for
