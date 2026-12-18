@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a problem with wayland-edge-warp
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please do not include secrets, tokens, or private hostnames.
+  - type: input
+    id: version
+    attributes:
+      label: wayland-edge-warp version
+      description: Output of `wayland-edge-warp --version` or the commit hash.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: compositor
+    attributes:
+      label: Compositor and version
+      description: e.g. `niri 25.x`, `sway 1.x`, `Hyprland 0.x`
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: layout
+    attributes:
+      label: Monitor layout
+      description: Positions, resolutions, scales, transforms and which outputs are in which order.
+    validations:
+      required: true
+  - type: textarea
+    id: dry-run
+    attributes:
+      label: Dry-run output
+      description: Output of `wayland-edge-warp --dry-run --verbose`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: raw-json
+    attributes:
+      label: Raw layout JSON
+      description: Output of the compositor's output query command (e.g. `niri msg -j outputs`).
+      render: json
+  - type: textarea
+    id: logs
+    attributes:
+      label: Verbose logs
+      description: Full stderr from running `wayland-edge-warp --verbose`.
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Screenshots of display settings, other relevant details.

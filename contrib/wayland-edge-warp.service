@@ -1,0 +1,14 @@
+[Unit]
+Description=Warp pointer across uncovered monitor edges on Wayland
+Documentation=https://github.com/RayanHTallha/wayland-edge-warp
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/wayland-edge-warp
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,24 @@
+[package]
+name = "wayland-edge-warp"
+version = "0.1.0"
+edition = "2021"
+description = "Fixes multi-monitor edge walls on Wayland by warping the pointer across uncovered monitor edges"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/RayanHTallha/wayland-edge-warp"
+authors = ["RayanHTallha <RayanHTallha@users.noreply.github.com>"]
+rust-version = "1.75"
+keywords = ["wayland", "niri", "sway", "hyprland", "multi-monitor"]
+categories = ["command-line-utilities", "gui"]
+
+[dependencies]
+wayland-client = "0.31"
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
